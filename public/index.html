@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Chat</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="/socket.io/socket.io.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🤖 AI Chat</h1>
+            <p>Chat with your chosen AI assistant</p>
+        </header>
+
+        <div class="main-content">
+            <!-- Sidebar -->
+            <aside class="sidebar">
+                <div class="section">
+                    <h3>💬 Conversations</h3>
+                    <button id="new-conversation-btn" class="btn primary">New Chat</button>
+                    <div id="conversations-list">
+                        <!-- Dynamically populated -->
+                    </div>
+                </div>
+
+                <div class="section">
+                    <h3>🤖 Available AIs</h3>
+                    <div id="providers-list">
+                        <!-- Dynamically populated -->
+                    </div>
+                </div>
+
+                <div class="section">
+                    <h3>⚙️ Settings</h3>
+                    <label>
+                        <input type="checkbox" id="auto-scroll" checked>
+                        Auto-scroll messages
+                    </label>
+                    <label>
+                        <input type="checkbox" id="show-timestamps" checked>
+                        Show timestamps
+                    </label>
+                </div>
+            </aside>
+
+            <!-- Chat Area -->
+            <main class="chat-area">
+                <div id="chat-header">
+                    <h2 id="chat-title">Select or start a conversation</h2>
+                    <div class="chat-actions">
+                        <button id="export-btn" class="btn secondary" disabled>Export</button>
+                        <button id="clear-btn" class="btn secondary" disabled>Clear</button>
+                    </div>
+                </div>
+
+                <div id="chat-messages">
+                    <div class="welcome-message">
+                        <h3>Welcome to AI Chat!</h3>
+                        <p>Start a new conversation and choose an AI assistant to chat with.</p>
+                        <ul>
+                            <li><strong>Select an AI</strong> when starting a new conversation</li>
+                            <li><strong>Chat naturally</strong> with your chosen assistant</li>
+                            <li><strong>Export</strong> conversations when done</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div id="chat-input-area" style="display: none;">
+                    <div id="typing-indicators"></div>
+                    <div class="input-container">
+                        <textarea id="message-input" placeholder="Type your message..." rows="3"></textarea>
+                        <button id="send-btn" class="btn primary">Send</button>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- New Conversation Modal -->
+    <div id="new-conversation-modal" class="modal">
+        <div class="modal-content">
+            <h3>Start New Conversation</h3>
+            <label for="ai-selector">Choose AI Assistant:</label>
+            <select id="ai-selector">
+                <option value="">Select an AI...</option>
+                <!-- Dynamically populated -->
+            </select>
+            <label for="conversation-topic">Topic (optional):</label>
+            <input type="text" id="conversation-topic" placeholder="e.g., 'Philosophy', 'Tech trends', 'Creative writing'...">
+            <div class="modal-actions">
+                <button id="cancel-conversation" class="btn secondary">Cancel</button>
+                <button id="start-conversation" class="btn primary" disabled>Start Chat</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Export Modal -->
+    <div id="export-modal" class="modal">
+        <div class="modal-content">
+            <h3>Export Conversation</h3>
+            <label>
+                <input type="radio" name="export-format" value="json" checked> JSON
+            </label>
+            <label>
+                <input type="radio" name="export-format" value="text"> Plain Text
+            </label>
+            <div class="modal-actions">
+                <button id="cancel-export" class="btn secondary">Cancel</button>
+                <button id="confirm-export" class="btn primary">Export</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/app.js"></script>
+</body>
+</html>
